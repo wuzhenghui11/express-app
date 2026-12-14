@@ -61,6 +61,7 @@ typings/
 .next
 
 # Mac
+.DS_Store
 */.DS_Store
 # node
 /node_modules/
