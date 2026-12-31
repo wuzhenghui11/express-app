@@ -101,10 +101,12 @@ app.use(cookieSession({
 
 app.use('/static', express.static(path.join(__dirname, 'public'), options));
 app.use('/static', express.static(path.join(__dirname, 'assets'), options));
-app.use('/static', express.static(path.join(__dirname, 'utils'), options));
-app.use('/static', express.static(path.join(__dirname, 'views'), options));
+// 练习页和脚本仅供开发调试，生产环境不对外提供
+if (app.get('env') !== 'production') {
+  app.use('/static', express.static(path.join(__dirname, 'utils'), options));
+  app.use('/static', express.static(path.join(__dirname, 'views'), options));
+}
 app.use('/static', express.static(path.join(__dirname, 'dist'), options));
-app.use('/static', express.static(path.join(__dirname, '../express-app'), options));
 
 // ----------------------------------------------------------------
 app.use('/api', [cors, router]);

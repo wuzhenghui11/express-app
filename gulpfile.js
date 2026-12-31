@@ -105,7 +105,8 @@ const cors = function (req, res, next) {
 }
 
 gulp.task('connectTask', function(done) {
-	const defaultDir = ['views', 'public', 'assets', '../express-app']
+	// 不把项目根目录列为静态根目录，避免源码被当作静态资源访问
+	const defaultDir = ['views', 'public', 'assets']
 	if (process.env.STATIC_DIR === 'dist') {
 		defaultDir.unshift('dist')
 	}
