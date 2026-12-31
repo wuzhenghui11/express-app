@@ -7,6 +7,27 @@
 var app = require('../app');
 var debug = require('debug')('nodeapp:server');
 var http = require('http');
+var mongodb = require('../controller/connectMongodb');
+
+/**
+ * Connect to MongoDB once at startup (the client keeps a connection pool).
+ * A failure here does not prevent the server from starting; requests retry.
+ */
+
+mongodb.connect().then(function () {
+  console.log('Connected successfully to mongodb');
+}).catch(function (e) {
+  console.log('Mongodb not connected: ' + e.message);
+});
+
+// Close the mongodb connection before the process exits
+['SIGINT', 'SIGTERM'].forEach(function (sig) {
+  process.on(sig, function () {
+    mongodb.close().catch(function () {}).then(function () {
+      process.exit(0);
+    });
+  });
+});
 
 /**
  * Get port from environment and store in Express.

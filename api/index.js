@@ -38,8 +38,6 @@ router.post('/getData', (req, res) => {
 			"error": "连接错误",
 			"errorMessage": e
 		})
-	}).finally(() => {
-		mongodb.client.close()
 	})
 })
 
@@ -113,8 +111,6 @@ router.post('/userInfoSubmit', (req, res) => {
 				code: 0,
 				message: '提交失败',
 			})
-		}).finally (() => {
-			mongodb.client.close()
 		})
 	}
 })
