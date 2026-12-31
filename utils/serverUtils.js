@@ -1,4 +1,5 @@
 const os = require('os');
+const path = require('path');
 
 //获得电脑IP地址
 function getIPAddress () {
