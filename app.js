@@ -153,6 +153,23 @@ app.use(function(req, res, next) {
 });
 
 // error handlers
+
+// 接口请求（/api、/users）出错时统一返回 JSON
+// 主要处理进入路由之前就报错的情况，例如请求体不是合法 JSON、请求体过大
+// 路由内部已经处理过的错误不会再走到这里；页面请求仍然交给下面的页面错误处理
+app.use(function(err, req, res, next) {
+  var isApi = req.path.indexOf('/api') === 0 || req.path.indexOf('/users') === 0;
+  if (!isApi) return next(err);
+
+  var status = err.status || 500;
+  // 500 只记录日志，不向调用方暴露内部细节
+  if (status >= 500) console.error('[' + req.method + ' ' + req.originalUrl + ']', err);
+  res.status(status).json({
+    code: status,
+    message: status >= 500 ? '服务器内部错误' : err.message
+  });
+});
+
 // development error handler
 // will print stacktrace
 
