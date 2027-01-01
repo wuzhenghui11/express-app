@@ -42,6 +42,10 @@ const options = {
 const cors = function (req, res, next) {
   req.accepts('text/plain');
   req.accepts(['json', 'text']);
+  // Origin 是浏览器在发跨域请求时自动带上的一个请求头，用来告诉服务端“这次请求是从哪个页面发起的
+  // 服务端通过 Access-Control-Allow-Origin 响应头回答“我允许这个来源访问”，内容必须和请求的 Origin 对得上
+  /* 对于携带 cookie 的请求，规则更严格：不允许用 * 表示“任意来源都行”，必须明确写出具体的来源，
+  并配合 Access-Control-Allow-Credentials: true。 */
   // 带 cookie 的跨域请求不允许用 *，需要回显请求来源并允许携带凭证
   const origin = req.headers.origin;
   res.setHeader('access-control-allow-origin', origin || '*');
