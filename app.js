@@ -42,9 +42,16 @@ const options = {
 const cors = function (req, res, next) {
   req.accepts('text/plain');
   req.accepts(['json', 'text']);
-  res.setHeader('access-control-allow-origin', '*');
+  // 带 cookie 的跨域请求不允许用 *，需要回显请求来源并允许携带凭证
+  const origin = req.headers.origin;
+  res.setHeader('access-control-allow-origin', origin || '*');
+  if (origin) {
+    res.setHeader('access-control-allow-credentials', 'true');
+    res.setHeader('vary', 'Origin');
+  }
   res.setHeader('access-control-allow-headers', 'content-type,content-disposition,cache-control');
   res.setHeader('access-control-max-age', '1800');
+  res.setHeader('access-control-allow-methods', 'POST,GET,OPTIONS');
   res.setHeader('access-control-request-method', 'POST,GET');
   res.setHeader('content-type', 'application/json;charset=UTF-8');
   next();

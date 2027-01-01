@@ -81,18 +81,19 @@ router.post('/userInfoSubmit', (req, res) => {
 	console.log('req.session:', req.session);
 	// req.cookie
 	// req.signedCookies
+	// 是否是表单提交
 	if (req.body.isBiaodan) {
 		res.clearCookie('setTestCookie');
 		res.redirect(303, '/about');
-	} else if (req.xhr) {
+	} else if (req.xhr) { // 是否是ajax提交
 		res.json({
 			code: 12,
 			message: '提交成功',
 			...req.body
 		})
 	} else {
+		// 是否是fetch提交
 		// fetch 提交
-		
 		req.session.userName = req.body.userName
 		req.session.email = req.body.email
 
