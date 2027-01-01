@@ -110,7 +110,7 @@
             console.log('formData:', formData);
 
             // fetch 上传示例
-            fetch('/api/upload', {
+            fetch('http://localhost:3006/api/upload', {
                 method: 'POST',
                 // ⚠️ 注意：使用 FormData 不要手动设置 Content-Type，浏览器会自动带上 boundary
                 body: formData
