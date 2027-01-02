@@ -26,7 +26,7 @@ router.get('/other', (req, res) => {
 
 router.post('/getData', (req, res) => {
 
-	mongodb.start().then((data) => {
+	mongodb.start({city: '武汉'}).then((data) => {
 		res.json({
 			"state": 0,
 			"data": data

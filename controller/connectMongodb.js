@@ -20,17 +20,16 @@ async function close () {
 }
 
 
-async function start () {
+async function start (filter = {city: '武汉'}) {
   try {
     const db = await connect()
-    const coll = db.collection('users') // 集合相当于表
-    
-    let zhansan = await coll.findOne({ name: '张三' })
+    const usersColl = db.collection('users') // 集合相当于表
     const addressColl = db.collection('address')
+    
+    let zhansan = await usersColl.findOne({ name: '张三' })
     const addressResult = await addressColl.findOne({ userId: zhansan._id })
 
-    let filter = { city: '武汉' };
-    let result = await coll.find(filter).toArray();
+    let result = await usersColl.find(filter).toArray();
     console.log(addressResult, result);
 
     const zhangsanItem = result.find((item) => {
